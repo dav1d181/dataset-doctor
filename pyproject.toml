@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dataset-doctor"
+version = "0.1.0"
+description = "Automated dataset diagnostics: profiling, empirical target leakage detection, missingness forensics, drift, and fairness slice analysis."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Dataset Doctor Contributors" },
+]
+keywords = ["machine-learning", "data-quality", "data-leakage", "eda", "polars", "fairness"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "polars>=1.0.0",
+    "pydantic>=2.7.0",
+    "numpy>=1.26.0",
+    "scipy>=1.13.0",
+    "jinja2>=3.1.4",
+    "fpdf2>=2.8.0",
+    "lightgbm>=4.3.0",
+    "scikit-learn>=1.5.0",
+]
+
+[project.optional-dependencies]
+ui = [
+    "streamlit>=1.36.0",
+]
+api = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.5.0",
+    "httpx>=0.27.0",
+    "build>=1.2.0",
+    "twine>=5.0.0",
+]
+all = [
+    "dataset-doctor[ui,api,dev]",
+]
+
+[project.urls]
+Homepage = "https://github.com/dav1d181/dataset-doctor"
+Repository = "https://github.com/dav1d181/dataset-doctor"
+
+[project.scripts]
+doctor = "doctor.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/doctor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
