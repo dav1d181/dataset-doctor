@@ -2,7 +2,7 @@
 
 **Catch target leakage, informative missingness, drift, and slice disparities before you train.**
 
-> **Live Demo:** _Add your Fly.io or Hugging Face Spaces URL here_
+> **Live Demo:** https://dataset-doctor-kzyef3fh83juvo6n7f6dhj.streamlit.app/ (click **Load Demo Dataset** to try it in 1 click)
 
 <!-- Record a 20-30s demo GIF and save it to docs/demo.gif -->
 <!-- ![Dataset Doctor Demo](docs/demo.gif) -->
